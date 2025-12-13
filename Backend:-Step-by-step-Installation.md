@@ -1,22 +1,49 @@
 # Installation
 ## Windows 
 1. Install composer: https://getcomposer.org/download/
-2. Instal mysql: https://dev.mysql.com/downloads/installer/
-3. PHP8.2 x64 Non Thread Safe: 
-  - Download zip from: [getcomposer.org](https://getcomposer.org/download/)
+  *  Download zip from: [getcomposer.org](https://getcomposer.org/download/)
+2. Install mysql: https://dev.mysql.com/downloads/installer/
+3. Install [PHP 8.2](https://www.php.net/releases/8.2/en.php) 
+  * x64 Non Thread Safe: 
 4. Install [laravel](https://laravel.com/docs/4.2)
 ```
 composer global require laravel/installer
 laravel -v
 ```
-
 ## Linux
-1. Running SQL
+1. Install composer: 
 ```
+sudo apt update
+sudo apt install composer -y
+composer -V
+```
+
+2. Instal [MySQL](https://dev.mysql.com/downloads/installer/)
+```bash
+# Check if MySQL is installed:
+sudo apt update
+sudo apt install mysql-server -y
+
+# Start and enable MySQL:
+sudo systemctl start mysql
+sudo systemctl enable mysql
+sudo systemctl status mysql
+
+# Run MySQL
 mysql -u root -p --socket=/var/run/mysqld/mysqld.sock
 ```
-2. Install [laravel](https://laravel.com/docs/4.2)
+
+3. Install [PHP 8.2](https://www.php.net/releases/8.2/en.php)
 ```
+sudo apt update
+sudo apt install software-properties-common
+sudo add-apt-repository ppa:ondrej/php -y
+sudo apt update
+sudo apt install php8.2 php8.2-cli php8.2-fpm libapache2-mod-php8.2 -y
+```
+
+4. Install [laravel](https://laravel.com/docs/4.2)
+```bash
 # start installation
 composer global require laravel/installer
 # Add the Composer global bin directory to your PATH:
@@ -24,7 +51,20 @@ echo 'export PATH="$HOME/.config/composer/vendor/bin:$PATH"' >> ~/.bashrc
 source ~/.bashrc
 laravel -v
 ```
-
-
 # Operation
+## Prepare the project framework
+1. laravel new eventy-backend
+2. Choose  starter kit : None # Since it is only Backend
+3. testing framework: Pest # Since it is new and easier
+4. database: MySQL
+5. default database migrations:yes
+6. npm install : No since it is only Backend
+7. Check the installation
 ## Creating the Project
+```
+composer install
+```
+References:
+- [Installing Laravel 9, Composer and PHP 8 on Ubuntu (20.04)](https://www.youtube.com/watch?v=YsqTZfeo_jk)
+
+
