@@ -53,15 +53,18 @@ laravel -v
 ```
 # Operation
 ## Prepare the project framework
-1. laravel new eventy-backend
-2. Choose  starter kit : None # Since it is only Backend
-3. testing framework: Pest # Since it is new and easier
-4. database: MySQL
-5. default database migrations:yes
-6. npm install : No since it is only Backend
-7. Check the installation
+1. build it: `laravel new eventy-backend`
+* Choose  starter kit : **None** # Since it is only Backend
+* testing framework: **Pest** # Since it is new and easier
+* database: **MySQL**
+* default database migrations:**YES**
+* npm install : **NO** since it is only Backend
+
 ## Creating the Project
+
 ```
+## Check the installation
+cd eventy-backend
 composer install
 ```
 References:
