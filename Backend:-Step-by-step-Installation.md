@@ -61,12 +61,32 @@ laravel -v
 * npm install : **NO** since it is only Backend
 
 ## Creating the Project
-
 ```
 ## Check the installation
 cd eventy-backend
 composer install
 ```
+## Run 
+1. Un-comment the following in the file `/etc/php/8.2/cli/php.ini`
+```
+extension=curl
+extension=mbstring
+extension=mysqli
+extension=openssl
+extension=pdo_mysql
+```
+to discover the location: run on the terminal `php --ini`
+2. Download [phpMyAdmin](https://www.phpmyadmin.net/downloads/)
+
+3. Run the server using the command from the directory phpMyAdmin  `php -S localhost:8080` 
+4. Create a DB with the same as the project name
+5. go to the `eventy-backend` directory and create a table using
+```
+php artisan make:model Customer --all
+php artisan make:model Invoice --all
+```
+
+
 References:
 - [Installing Laravel 9, Composer and PHP 8 on Ubuntu (20.04)](https://www.youtube.com/watch?v=YsqTZfeo_jk)
 
