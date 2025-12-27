@@ -1,4 +1,3 @@
-
 # Build a REST API With Laravel
 ```
 eventy-backend/
@@ -31,7 +30,38 @@ eventy-backend/
 
 
 ## Filtering Data: 35:48
-1. in the **CustomerQuery.php**
+- Filtering is supported only for **GET** requests that return collections (e.g. _customers_, _invoices_).
+- The filtering logic is reusable and centralized in a service class to avoid duplication as the API grows.
+- Query-string syntax follows this pattern: `customers?postalCode[gt]=30000`
+- Laravel automatically converts query strings like postalCode[gt]=30000 into arrays—no manual parsing is required.
+- Although **postalCode** is a string, this example demonstrates the filtering mechanism conceptually.
+1. in the **CustomerController.php**
+```php
+public function index(Request $request)
+{
+    $filter = new CustomerQuery();
+    $queryItems = $filter->transform($request);
+
+    if (count($queryItems) === 0) {
+        return new CustomerCollection(Customer::paginate());
+    }
+
+    return new CustomerCollection(
+        Customer::where($queryItems)->paginate()
+    );
+}
+```
+2. Service Class
+- Create a versioned service directory:
+```
+app/Services/V1
+```
+- Add the reusable filtering logic in:
+```
+app/Services/V1/CustomerQuery.php
+```
+
+3. in the **CustomerQuery.php**
 Fist rule of handling user input (query string )is "DONT TRUST". We  need to make sure that, whatever is in the filter `customers?postalCode[gt]=30000` is what we support. This requires the **CustomerQuery.php** class
 ```php
 // we need access to the request
@@ -97,12 +127,12 @@ class CustomerQuery
 
 }
 ```
-2. Add the following to the class  **CustomerController.php** 
+4. Add the following to the class  **CustomerController.php** 
 ```php
 use Illuminate\Http\Request; // For Request in the current namespace
 use App\Services\V1\CustomerQuery;
 ```
-3. Verify the result by writing `http://localhost:8080/api/v1/customers?postalCode[gt]=88864&type[eq]=B` in the URL.
+5. Verify the result by writing `http://localhost:8080/api/v1/customers?postalCode[gt]=88864&type[eq]=B` in the URL.
 
 > P.S: The query string in the URL is implicitly an "**AND**" Query , means that you cannot do "**OR**".
 
