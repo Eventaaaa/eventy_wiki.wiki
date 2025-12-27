@@ -76,6 +76,7 @@ extension=openssl
 extension=pdo_mysql
 ```
 to discover the location: run on the terminal `php --ini`
+
 2. Download [phpMyAdmin](https://www.phpmyadmin.net/downloads/)
 
 3. Run the server using the command from the directory phpMyAdmin  `php -S localhost:8080` 
