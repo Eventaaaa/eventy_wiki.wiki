@@ -61,11 +61,7 @@ laravel -v
 * npm install : **NO** since it is only Backend
 
 ## Creating the Project
-```
-## Check the installation
-cd eventy-backend
-composer install
-```
+
 ## Run 
 1. Un-comment the following in the file `/etc/php/8.2/cli/php.ini`
 ```
