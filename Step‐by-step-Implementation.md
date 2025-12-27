@@ -1,47 +1,108 @@
-# Laravel API Setup & Development Guide (Windows)
 
----
-
-## Prerequisites Installation
-
-### Install Composer
-- https://getcomposer.org/download/
-
-### Install MySQL
-- https://dev.mysql.com/downloads/installer/
-
----
-
-## Install PHP 8.2 (x64, Non-Thread Safe)
-
-### Steps
-1. Download the ZIP from:
-   - https://windows.php.net/download/
-2. Unzip to:
-   ```text
-   C:\php\8.2
+# Build a REST API With Laravel
 ```
-3. Open PowerShell, navigate to the PHP folder, and copy the production config:
-```copy php.ini-production php.ini```
-4.Open php.ini and update:
-```
-extension_dir = "C:\php\8.2\ext"
-extension=pdo_mysql
-extension=mysqli
-```
-5. Add PHP to the system PATH:
-```
-setx PATH "$($env:PATH);C:\php\8.2"
-```
-### Verify Installation
-```
-(Get-Command php).Source
-php -v
-php --ini
-php -m | findstr pdo_mysql
-composer -v
+eventy-backend/
+├── app/                         # Main application code
+│   ├── Http/                    # HTTP layer: controllers, requests, resources
+│   │   ├── Controllers/         # Handles incoming requests
+│   │   │   ├── Api/             # Versioned API controllers
+│   │   │   │   └── V1/          # API v1 endpoints
+│   │   │   │       ├── CustomerController.php   # Customer-related API actions
+│   │   │   │       └── InvoiceController.php    # Invoice-related API actions
+│   │   │   └── Controller.php   # Base controller class
+│   │   ├── Requests/            # Form request validation classes
+│   │   │   ├── StoreCustomerRequest.php         # Validation for storing a customer
+│   │   │   ├── StoreInvoiceRequest.php          # Validation for storing an invoice
+│   │   │   ├── UpdateCustomerRequest.php        # Validation for updating a customer
+│   │   │   └── UpdateInvoiceRequest.php         # Validation for updating an invoice
+│   │   └── Resources/           # API resource transformations
+│   │       └── V1/              # Versioned API resources
+│   │           ├── CustomerCollection.php      # Collection resource for multiple customers
+│   │           ├── CustomerResource.php        # Single customer resource
+│   │           ├── InvoiceCollection.php       # Collection resource for multiple invoices
+│   │           └── InvoiceResource.php         # Single invoice resource
+│   ├── Models/                   #  model classes representing database tables
+│   ├── Policies/                 # Authorization logic for models
+│   ├── Providers/                # Service providers for bootstrapping services
+│   └── Services/                 # Application business logic and query services
+│       └── V1/                   # Versioned services
+│           └── CustomerQuery.php # Encapsulates customer-related database queries
 ```
 
 
+## Filtering Data: 35:48
+1. in the **CustomerQuery.php**
+Fist rule of handling user input (query string )is "DONT TRUST". We  need to make sure that, whatever is in the filter `customers?postalCode[gt]=30000` is what we support. This requires the **CustomerQuery.php** class
+```php
+// we need access to the request
+use illminate\Http\Request;
 
+class CustomerQuery
+{
+    // set the allowed filters and operators
+    protected $allowedParams = [
+        'name' => ["eq"],
+        'type' => ["eq"],
+        'email' => ["eq"],  
+        'address' => ["eq"],
+        'city' => ["eq"],
+        'state' => ["eq"],
+        'posalcode' => ["eq", "gt", "lt"],
+    ];
+   // Map the field  -->  database columns
+   protected $columnMap = [
+        'name' => 'name',
+        'type' => 'type',
+        'email' => 'email',
+        'address' => 'address',
+        'city' => 'city',
+        'state' => 'state',
+        'postalcode' => 'postal_code',
+    ];
+   // Map the query Operators  -->  eloquent Operators
+    protected $operatorMap = [
+        "eq" => "=",
+        "lt" => "<",
+        "lte" => "<=",
+        "gt" => ">",
+        "gte" => ">=",
+    ];
+    // Function transorm the request query --> array passed to the eloquent
+    public function transform(Request $request){
+         $eloQuery = [];
+         //iterate over safe params and set of allpwed operators
+         foreach ($this->safeParms as $parm => $operators){
+            // get value from query string
+            $query =$request->query($parm);
+            // if value doesnt exists for param
+            if (!isset($query)){
+                continue;
+            }
+            // get the column name for that query param
+            $column = $this->columnMap[$parm] ?? $parm;
+            // iterate over allowed operators for param
+            foreach ($operators as $operator){
+                // check if operator value exists in query string
+                if(isset($query[$operator])){
+                    $eloQuery[] = [
+                        $column,
+                        $this->operatorMap[$operator],
+                        $query[$operator]
+                    ];
+                }
+            }
+        }
+         return $eloQuery;
+    }
+
+}
+```
+2. Add the following to the class  **CustomerController.php** 
+```php
+use Illuminate\Http\Request; // For Request in the current namespace
+use App\Services\V1\CustomerQuery;
+```
+3. Verify the result by writing `http://localhost:8080/api/v1/customers?postalCode[gt]=88864&type[eq]=B` in the URL.
+
+> P.S: The query string in the URL is implicitly an "**AND**" Query , means that you cannot do "**OR**".
 
