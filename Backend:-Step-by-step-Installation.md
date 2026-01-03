@@ -18,12 +18,13 @@ sudo apt install composer -y
 composer -V
 ```
 
-2. Instal [MySQL](https://dev.mysql.com/downloads/installer/)
+2. InstalL [MySQL](https://dev.mysql.com/downloads/installer/)
 ```bash
 # Check if MySQL is installed:
 sudo apt update
 sudo apt install mysql-server -y
-
+```
+```bash
 # Start and enable MySQL:
 sudo systemctl start mysql
 sudo systemctl enable mysql
