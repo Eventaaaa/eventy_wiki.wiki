@@ -76,7 +76,12 @@ to discover the location: run on the terminal `php --ini`
 
 2. Download [phpMyAdmin](https://www.phpmyadmin.net/downloads/)
 
-3. Run the server using the command from the directory phpMyAdmin  `php -S localhost:8080` 
+3. Run the server using the command from the directory phpMyAdmin
+```
+php -S localhost:8080
+# if you are running from server
+php artisan serve --host=localhost --port=8080
+```
 4. Create a DB with the same as the project name
 5. Go to the `eventy-backend` directory and create a table using
 ```
