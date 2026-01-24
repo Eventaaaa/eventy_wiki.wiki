@@ -60,7 +60,7 @@ laravel -v
 * database: **MySQL**
 * default database migrations:**YES**
 * npm install : **NO** since it is only Backend
-
+P.S: if error found : run `sudo systemctl restart php8.2-fpm 2>/dev/null`
 ## Creating the Project
 
 ## Run 
