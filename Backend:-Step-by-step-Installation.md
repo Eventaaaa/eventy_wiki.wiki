@@ -55,11 +55,13 @@ laravel -v
 # Operation
 ## Prepare the project framework
 1. build it: `laravel new eventy-backend`
-* Choose  starter kit : **None** # Since it is only Backend
-* testing framework: **Pest** # Since it is new and easier
-* database: **MySQL**
-* default database migrations:**YES**
-* npm install : **NO** since it is only Backend
+```
+Choose  starter kit : **None** # Since it is only Backend
+testing framework: **Pest** # Since it is new and easier
+database: **MySQL**
+default database migrations:**YES**
+npm install : **NO** since it is only Backend
+```
 P.S: if error found : run `sudo systemctl restart php8.2-fpm 2>/dev/null`
 ## Creating the Project
 
@@ -72,7 +74,7 @@ extension=mysqli
 extension=openssl
 extension=pdo_mysql
 ```
-to discover the location: run on the terminal `php --ini`
+- to discover the location: run on the terminal `php --ini`
 
 2. Download [phpMyAdmin](https://www.phpmyadmin.net/downloads/)
 
