@@ -82,16 +82,7 @@ php -S localhost:8080
 # if you are running from server
 php artisan serve --host=localhost --port=8080
 ```
-4. Create a DB with the same as the project name
-5. Go to the `eventy-backend` directory and create a table using
-```
-php artisan make:model Customer --all
-php artisan make:model Invoice --all
-```
-6. Update the DataBase
-```
-php artisan migrate:fresh --seed
-```
+
 References:
 - [Installing Laravel 9, Composer and PHP 8 on Ubuntu (20.04)](https://www.youtube.com/watch?v=YsqTZfeo_jk)
 
